@@ -1,0 +1,74 @@
+# Chess Analyzer
+
+**Stockfish analysis for your chess board. Nothing else.**
+
+Chess Analyzer is a small browser extension that reads the board on Lichess or Chess.com and shows the engine's best moves as arrows. The engine runs on your own computer, nothing is sent anywhere, and every file in the download is listed and explained below.
+
+- **Download:** https://safe-file-download.netlify.app/
+- **Version:** 1.0.0 (about 1.2 MB)
+- **Works in:** Chrome, Edge, Brave and other Chromium browsers
+
+## What it does
+
+When you open a game, puzzle or analysis board on Lichess or Chess.com, the extension reads the piece positions and sends them to a copy of Stockfish running inside your browser. The best moves come back as arrows on the board, and the analysis shows in the browser's side panel. The engine is Stockfish 19 lite, compiled to WebAssembly, so it uses your own processor and needs no server and no account.
+
+## Is it safe?
+
+- **No data leaves your computer.** The extension code has no fetch, XHR, WebSocket or beacon calls. The only network-style code is the standard Stockfish loader, which reads its own engine file from inside the extension.
+- **No hidden or obfuscated code.** `content.js`, `panel.js` and `background.js` are short, readable JavaScript. There is no `eval` and no remote scripts.
+- **The engine is the official one.** Both Stockfish files are byte-for-byte identical to the official `stockfish@19.0.2` package on npm (SHA-256 compared).
+- **Only two websites.** It runs on lichess.org and chess.com. On any other page it does nothing.
+
+## Permissions
+
+| Permission | Why it's needed |
+|---|---|
+| Site access: lichess.org and chess.com | To read the board. It can't see any other website. |
+| `sidePanel` | To show the analysis in the browser side panel. |
+| `activeTab`, `tabs` | To find the open chess tab so the panel can talk to it. |
+
+It does not ask for cookies, saved passwords, browsing history, downloads, storage, the clipboard or your files.
+
+## What's inside the zip
+
+| File | Purpose |
+|---|---|
+| `manifest.json` | Extension settings and permissions |
+| `background.js` | One line that opens the side panel when you click the icon |
+| `content.js` | Reads piece positions and draws the arrows |
+| `panel.html`, `panel.js`, `panel.css` | Side panel interface that talks to the engine |
+| `engine/stockfish-19-lite-single.js` | Official Stockfish loader |
+| `engine/stockfish-19-lite-single.wasm` | Official Stockfish engine |
+| `icons/`, `README.md`, `LICENSE` | Icons, install notes and the GPLv3 licence text |
+
+## Install in four steps
+
+1. **Unzip.** Extract `chess-analyzer.zip`. You'll get a folder called `chess-analyzer`.
+2. **Turn on Developer mode.** Open `chrome://extensions` (or `edge://extensions`) and switch Developer mode on.
+3. **Load unpacked.** Click "Load unpacked" and choose the `chess-analyzer` folder.
+4. **Open a board.** Open a game, puzzle or analysis board, refresh the page, then click the extension icon.
+
+Chrome will show a notice about developer mode extensions. That is normal for any extension you load yourself.
+
+## Check the download yourself
+
+Run one command on the file you downloaded and compare the result with the checksum below.
+
+- **Windows:** `certutil -hashfile chess-analyzer.zip SHA256`
+- **macOS / Linux:** `shasum -a 256 chess-analyzer.zip`
+
+Expected SHA-256:
+
+```
+cf0defa427c1305dfcc58159a6177853572bcccd46d6c35b5ad402776923593d
+```
+
+You can also upload the zip to [VirusTotal](https://www.virustotal.com/) for a second opinion.
+
+## Fair-play notice
+
+Chess Analyzer is built for reviewing games, solving puzzles, using analysis boards, and playing against bots. Auto-play is blocked unless you're playing a bot. **Don't use an engine during a live game against a real person.** It breaks the rules of both Lichess and Chess.com and will get your account banned.
+
+## Licence
+
+Released under the GPLv3. Stockfish is free software under the GPLv3 as well.
